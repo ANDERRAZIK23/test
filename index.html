@@ -29,6 +29,35 @@ body[data-scene=mad] button{color:#781024}button:hover{filter:brightness(1.12)}b
 .signature{display:flex;align-items:center;gap:.55rem;justify-content:center;color:var(--muted);margin:1.4rem 0 0;font:italic .98rem Georgia,serif}.signature::before,.signature::after{content:"";width:1.3rem;height:1px;background:var(--line)}
 .petals{position:fixed;inset:0;overflow:hidden;pointer-events:none}.petals b{position:absolute;left:var(--x);top:-2rem;color:#9a3157;font:1.1rem Georgia,serif;animation:fall var(--duration) var(--delay) ease-in forwards}@keyframes fall{to{transform:translate(var(--drift),110vh) rotate(420deg);opacity:.35}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.petals{display:none}}
+
+/* Depth, without loading a 3D library. */
+:root{--satin:#ffd9e5;--satin-deep:#c6416c;--edge:#b9607f;--depth-shadow:#6d264535}
+body[data-scene=mad]{--satin:#ffb1a3;--satin-deep:#c32339;--edge:#ff9e9e;--depth-shadow:#46040dd0}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 5% 86%,#ffadc044,transparent 42%),radial-gradient(ellipse at 93% 15%,#f887ad43,transparent 39%);z-index:-1}
+main{--tilt-x:0deg;--tilt-y:0deg;transform:perspective(1250px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));transition:transform .2s ease-out,background .3s,box-shadow .3s;box-shadow:0 2px 0 0 var(--edge),0 6px 0 -1px var(--edge),0 10px 0 -3px var(--satin-deep),0 24px 65px var(--depth-shadow);background-image:radial-gradient(ellipse at 50% -20%,#ffffff33,transparent 67%);}
+button{box-shadow:0 3px 0 #54133088,0 5px 12px #6a17392c;background-image:linear-gradient(160deg,#ffffff22,transparent 50%,#00000018)}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 #54133088}
+.badge{width:5.15rem;height:5.15rem;position:relative;border-color:var(--edge);border-width:1px;background:radial-gradient(circle at 34% 22%,#fffaf7,var(--satin) 43%,var(--satin-deep) 145%);box-shadow:inset 0 2px 4px #fff9,inset 0 -5px 12px #75364b3a,0 5px 0 -1px var(--edge),0 12px 16px -6px var(--depth-shadow);perspective:360px}
+body[data-scene=mad] .badge{background:radial-gradient(circle at 32% 24%,#ffb29d,#dc3549 51%,#940f1b 95%)}
+.badge span{display:inline-block;transform-style:preserve-3d;transform:translateZ(23px);filter:drop-shadow(2px 6px 4px #661c3e50);animation:charm 3.6s ease-in-out infinite}
+@keyframes charm{0%,100%{transform:translateZ(20px) translateY(0) rotateY(-12deg)}50%{transform:translateZ(38px) translateY(-5px) rotateY(13deg)}}
+.badge.wiggle span{animation:temper .62s ease-out both}
+@keyframes temper{0%,100%{transform:translateZ(20px)}20%,60%{transform:translateX(-5px) rotateY(-24deg) rotateZ(-13deg) translateZ(24px)}40%,80%{transform:translateX(5px) rotateY(24deg) rotateZ(13deg) translateZ(30px)}}
+.garden{position:relative;width:min(80%,245px);margin:.65rem auto -.1rem;perspective:470px;padding:0;aspect-ratio:224/183}
+.garden .bouquet{width:100%;height:100%;margin:0;animation:none;filter:drop-shadow(5px 10px 7px #8d284a38)}
+@supports (transform-style:preserve-3d){
+.garden .bouquet>use{opacity:.15}
+.garden-model{position:absolute;inset:0;transform-style:preserve-3d;animation:bouquet-sway 5s ease-in-out infinite}
+@keyframes bouquet-sway{0%,100%{transform:rotateY(-8deg) rotateX(3deg)}50%{transform:rotateY(10deg) rotateX(-3deg)}}
+.flower-3d{position:absolute;inset:auto;width:var(--size);height:var(--size);left:var(--x);top:var(--y);transform-style:preserve-3d;transform:translate3d(-50%,-50%,var(--lift)) rotateZ(var(--lean));animation:unfold .85s cubic-bezier(.2,.8,.3,1.14) var(--delay) backwards}
+@keyframes unfold{from{transform:translate3d(-50%,-50%,-17px) rotateZ(-45deg) scale(.15);opacity:0}}
+.flower-3d i{position:absolute;display:block;width:34%;height:52%;left:33%;bottom:50%;transform-origin:center bottom;border-radius:56% 56% 41% 41%;background:radial-gradient(ellipse at 37% 19%,hsl(var(--h) 94% 91%),hsl(var(--h) 79% 73%) 41%,hsl(var(--h) 60% 40%) 94%);box-shadow:inset -1px -2px 4px #69184566,0 1px 2px #63223c44;transform:rotateZ(var(--spin)) rotateX(29deg);}
+.flower-3d i.inner{height:39%;width:26%;left:37%;filter:saturate(1.18);transform:rotateZ(var(--spin)) rotateX(50deg) translateZ(2px)}
+.flower-3d b{position:absolute;top:38%;left:38%;width:24%;height:24%;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff4bb,#ffce60 45%,#b8622a);box-shadow:0 2px 4px #6d302d88;transform:translateZ(6px)}
+}
+.petals b{animation-name:fall-depth;backface-visibility:visible}
+@keyframes fall-depth{0%{transform:perspective(480px) translate3d(0,0,-60px) rotateY(0) scale(.8)}100%{transform:perspective(480px) translate3d(var(--drift),110vh,80px) rotateY(500deg) rotateZ(280deg) scale(1.15);opacity:.28}}
+@media(prefers-reduced-motion:reduce){main{transform:none!important}.badge span{transform:none}}
 </style>
 </head>
 <body data-scene="date">
@@ -36,7 +65,7 @@ body[data-scene=mad] button{color:#781024}button:hover{filter:brightness(1.12)}b
 <main>
 <header><span>Petit test, juste pour toi</span><span class="progress" aria-hidden="true"><i id="first" class="on"></i><i id="second"></i></span></header>
 <div id="screen">
-<section><div class="badge" aria-hidden="true">💌</div><h1 tabindex="-1">Donne-moi ma date de naissance</h1><p>On commence doucement… normalement 😏</p><form><label for="answer">Jour / mois</label><input id="answer" name="answer" type="text" placeholder="JJ / MM" maxlength="10" autocomplete="off" required><button type="submit">Valider</button></form></section>
+<section><div class="badge" aria-hidden="true"><span>💌</span></div><h1 tabindex="-1">Donne-moi ma date de naissance</h1><p>On commence doucement… normalement 😏</p><form><label for="answer">Jour / mois</label><input id="answer" name="answer" type="text" placeholder="JJ / MM" maxlength="10" autocomplete="off" required><button type="submit">Valider</button></form></section>
 </div>
 <div class="signature" aria-hidden="true">fait avec un petit cœur ♡</div>
 </main>
@@ -53,6 +82,15 @@ const bouquet=`<svg class="bouquet" viewBox="0 0 224 183" aria-hidden="true" xml
 <path d="M80 104 114 128 145 102 127 149 110 173 93 151Z" fill="#f4c7c6" stroke="#bd697f" stroke-width="1.4"/><path d="m80 104 48 45-18 24-17-22Z" fill="#edabb8"/><path d="M95 146q17 6 34-1m-17 4q-18-15-18-7t18 7q21-15 19-7t-19 7m0 0-8 12m8-12 11 10" fill="none" stroke="#a82f57" stroke-width="2.3" stroke-linecap="round"/>
 <use href="#flower" transform="translate(56 66) rotate(-15) scale(.92)" fill="#df7193"/><use href="#flower" transform="translate(90 65) scale(.72)" fill="#aa5d99"/><use href="#flower" transform="translate(114 39) rotate(12) scale(1.18)" fill="#cc426d"/><use href="#flower" transform="translate(143 57) scale(.83)" fill="#ed99a8"/><use href="#flower" transform="translate(168 67) rotate(16)" fill="#d95579"/>
 <path d="M39 29v10m-5-5h10m140-1v12m-6-6h12M65 14v8m-4-4h8" stroke="#b97644" stroke-width="1.4" stroke-linecap="round"/><circle cx="188" cy="83" r="2" fill="#e2a866"/><circle cx="31" cy="66" r="2" fill="#e2a866"/></svg>`;
+
+const flowerModel=[
+  [25,37,17,338,8,-12],[40,35,13,304,10,11],[51,22,23,347,20,-4],[64,31,17,352,11,13],[75,37,19,326,7,24]
+].map(([x,y,size,h,lift,lean],j)=>{
+  const petals=Array.from({length:7},(_,i)=>'<i style="--spin:'+(i*360/7).toFixed(2)+'deg"></i>').join('');
+  const inner=Array.from({length:6},(_,i)=>'<i class="inner" style="--spin:'+(i*60+22)+'deg"></i>').join('');
+  return '<div class="flower-3d" style="--x:'+x+'%;--y:'+y+'%;--size:'+size+'%;--h:'+h+';--lift:'+lift+'px;--lean:'+lean+'deg;--delay:'+(j*.075)+'s">'+petals+inner+'<b></b></div>';
+}).join('');
+const garden='<div class="garden" aria-hidden="true">'+bouquet+'<div class="garden-model">'+flowerModel+'</div></div>';
 let phase='date';
 function celebrate(symbol){
   petals.replaceChildren();
@@ -67,7 +105,7 @@ function celebrate(symbol){
   }
 }
 const action=(label,id)=>'<button type="button" data-go="'+id+'">'+label+'</button>';
-const badge=(emoji,angry=false)=>'<div class="badge'+(angry?' wiggle':'')+'" aria-hidden="true">'+emoji+'</div>';
+const badge=(emoji,angry=false)=>'<div class="badge'+(angry?' wiggle':'')+'" aria-hidden="true"><span>'+emoji+'</span></div>';
 function render(next){
   phase=next;
   petals.replaceChildren();
@@ -79,10 +117,10 @@ function render(next){
   switch(next){
     case 'date':content=badge('💌')+'<h1 tabindex="-1">Donne-moi ma date de naissance</h1><p>On commence doucement… normalement 😏</p><form><label for="answer">Jour / mois</label><input id="answer" name="answer" type="text" placeholder="JJ / MM" maxlength="10" autocomplete="off" required><button type="submit">Valider</button></form>';break;
     case 'wrongDate':content=badge('🤬',true)+'<h1 tabindex="-1">Grimace ! <span aria-hidden="true">🤬</span></h1><p>Hadi machi hiya ! Daba 3awdi 😤</p>'+action('Réessayer','date');break;
-    case 'flowers':content=bouquet+'<h1 class="surprise" tabindex="-1">kanbghik</h1><p>Des fleurs pour toi, juste parce que. 🌷</p>'+action('Suivant','love');break;
+    case 'flowers':content=garden+'<h1 class="surprise" tabindex="-1">kanbghik</h1><p>Des fleurs pour toi, juste parce que. 🌷</p>'+action('Suivant','love');break;
     case 'love':content=badge('💗')+'<h1 tabindex="-1">katbghini <span aria-hidden="true">🫣</span></h1><p>Je t’écoute…</p><form><label for="answer">Ta réponse</label><input id="answer" name="answer" type="text" placeholder="Un seul mot…" maxlength="40" autocomplete="off" required><button type="submit">Valider</button></form>';break;
     case 'wrongLove':content=badge('😡',true)+'<h1 tabindex="-1">La la la <span aria-hidden="true">🤬</span></h1><p>Ma 9ne3tinich ! Essaie encore 😤</p>'+action('Réessayer','love');break;
-    case 'end':content=bouquet+'<h1 class="surprise" tabindex="-1">Ana tani, bzaf ♡</h1><p>Kanbghik ntiya, bzaf bzaf. 🫶</p>'+action('Rejouer','date');break;
+    case 'end':content=garden+'<h1 class="surprise" tabindex="-1">Ana tani, bzaf ♡</h1><p>Kanbghik ntiya, bzaf bzaf. 🫶</p>'+action('Rejouer','date');break;
   }
   screen.innerHTML='<section>'+content+'</section>';
   screen.querySelector('h1').focus();
@@ -95,6 +133,20 @@ screen.addEventListener('submit',event=>{
   else if(phase==='love')render(loveCorrect(value)?'end':'wrongLove');
 });
 screen.addEventListener('click',event=>{const target=event.target.closest('[data-go]');if(target)render(target.dataset.go)});
+
+const card=document.querySelector('main');
+if(matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches){
+  card.addEventListener('pointermove',event=>{
+    if(event.pointerType!=='mouse')return;
+    const box=card.getBoundingClientRect();
+    card.style.setProperty('--tilt-x',((.5-(event.clientY-box.top)/box.height)*6).toFixed(1)+'deg');
+    card.style.setProperty('--tilt-y',(((event.clientX-box.left)/box.width-.5)*8).toFixed(1)+'deg');
+  },{passive:true});
+  card.addEventListener('pointerleave',()=>{
+    card.style.removeProperty('--tilt-x');
+    card.style.removeProperty('--tilt-y');
+  });
+}
 </script>
 </body>
 </html>
