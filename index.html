@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Deux petites questions, une surprise.">
+<meta name="theme-color" content="#fff2ee">
+<title>Un petit test ♡</title>
+<style>
+:root{color-scheme:light;--ink:#521b32;--muted:#754554;--paper:#fff9f2;--accent:#8c244a;--line:#dfb6bb;--outer:#fbe5e5;--glow:#fff7e5}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:clamp(.85rem,4vw,2rem);color:var(--ink);background:radial-gradient(ellipse at 50% 0,var(--glow),transparent 65%),var(--outer);font:1rem/1.5 system-ui,sans-serif;transition:background .35s,color .25s}
+body[data-scene=mad]{--ink:#fff9f3;--muted:#ffe2dc;--paper:#8c101e;--accent:#fff1e9;--line:#f69291;--outer:#bb162c;--glow:#ed3f4b}
+main{width:min(100%,30rem);position:relative;isolation:isolate;text-align:center;background:var(--paper);border:1px solid var(--line);border-radius:1.55rem;padding:clamp(1.4rem,5vw,2.6rem);box-shadow:0 14px 60px #65112d24;overflow:hidden}
+main::before{content:"";position:absolute;z-index:-1;inset:.42rem;border:1px solid var(--line);border-radius:1.2rem;pointer-events:none;opacity:.45}
+header{display:flex;align-items:center;justify-content:space-between;gap:.4rem;color:var(--muted);font-weight:750;text-transform:uppercase;letter-spacing:.115em;font-size:.82rem;text-align:left}
+.progress{display:flex;gap:.32rem;align-items:center}.progress i{height:.35rem;width:1rem;border-radius:1rem;background:var(--line)}.progress i.on{background:var(--accent)}
+section{animation:appear .43s ease-out both}@keyframes appear{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+h1{font:normal clamp(2.25rem,9vw,3.5rem)/1.02 Georgia,serif;letter-spacing:-.045em;margin:.65rem 0 .7rem}h1:focus{outline:none}
+p{margin:.35rem auto 1.25rem;max-width:28ch;color:var(--muted)}
+.badge{display:grid;place-items:center;margin:1.55rem auto .9rem;width:4.8rem;height:4.8rem;font-size:2.35rem;background:#f7d7dd;border-radius:50%;border:1px solid #e7b3bd}
+body[data-scene=mad] .badge{background:#a92030;border-color:var(--line)}
+.badge.wiggle{animation:wiggle .42s ease-in-out both}@keyframes wiggle{25%,75%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
+form{margin:1.3rem auto 0;max-width:22rem}label{display:block;text-align:left;font-weight:650;color:var(--ink);margin-bottom:.35rem}
+input,button{width:100%;min-height:3.15rem;border-radius:.78rem;font:inherit}
+input{background:transparent;border:1px solid var(--line);color:inherit;padding:.7rem .85rem}
+input::placeholder{color:var(--muted);opacity:.85}
+button{cursor:pointer;margin-top:.7rem;border:0;background:var(--accent);color:#fff;font-weight:750;padding:.65rem 1rem;transition:filter .15s,transform .15s}
+body[data-scene=mad] button{color:#781024}button:hover{filter:brightness(1.12)}button:active{transform:scale(.98)}button:focus-visible,input:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.surprise{color:var(--accent);font-style:italic}.bouquet{display:block;width:min(70%,220px);height:auto;margin:.9rem auto -.2rem;filter:drop-shadow(0 7px 8px #8d284a18);animation:bloom .6s ease-out both}@keyframes bloom{from{transform:scale(.72) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
+.signature{display:flex;align-items:center;gap:.55rem;justify-content:center;color:var(--muted);margin:1.4rem 0 0;font:italic .98rem Georgia,serif}.signature::before,.signature::after{content:"";width:1.3rem;height:1px;background:var(--line)}
+.petals{position:fixed;inset:0;overflow:hidden;pointer-events:none}.petals b{position:absolute;left:var(--x);top:-2rem;color:#9a3157;font:1.1rem Georgia,serif;animation:fall var(--duration) var(--delay) ease-in forwards}@keyframes fall{to{transform:translate(var(--drift),110vh) rotate(420deg);opacity:.35}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.petals{display:none}}
+</style>
+</head>
+<body data-scene="date">
+<div class="petals" id="petals" aria-hidden="true"></div>
+<main>
+<header><span>Petit test, juste pour toi</span><span class="progress" aria-hidden="true"><i id="first" class="on"></i><i id="second"></i></span></header>
+<div id="screen">
+<section><div class="badge" aria-hidden="true">💌</div><h1 tabindex="-1">Donne-moi ma date de naissance</h1><p>On commence doucement… normalement 😏</p><form><label for="answer">Jour / mois</label><input id="answer" name="answer" type="text" placeholder="JJ / MM" maxlength="10" autocomplete="off" required><button type="submit">Valider</button></form></section>
+</div>
+<div class="signature" aria-hidden="true">fait avec un petit cœur ♡</div>
+</main>
+<noscript>Active JavaScript pour jouer au petit test.</noscript>
+<script>
+'use strict';
+const screen=document.querySelector('#screen'),petals=document.querySelector('#petals'),second=document.querySelector('#second');
+const dateCorrect=value=>value.trim().replace(/\s/g,'')==='10/10';
+const loveCorrect=value=>value.trim().toLowerCase()==='bzaf';
+const bouquet=`<svg class="bouquet" viewBox="0 0 224 183" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs><g id="flower"><ellipse rx="7" ry="12" cy="-9"/><ellipse rx="7" ry="12" cy="-9" transform="rotate(72)"/><ellipse rx="7" ry="12" cy="-9" transform="rotate(144)"/><ellipse rx="7" ry="12" cy="-9" transform="rotate(216)"/><ellipse rx="7" ry="12" cy="-9" transform="rotate(288)"/><circle r="5.5" fill="#ffd87a"/></g></defs>
+<path d="M111 160Q101 110 56 68m55 92q11-60 56-92m-56 92q-4-79 3-120m-3 120Q88 114 90 64m21 96q21-68 32-102" fill="none" stroke="#547451" stroke-width="2.8" stroke-linecap="round"/>
+<path d="M95 124Q75 120 69 102Q88 103 95 124M125 126Q137 104 156 104Q148 123 125 126M103 109Q82 98 82 84Q99 89 103 109M118 112Q130 93 143 91Q136 107 118 112" fill="#66875e"/>
+<path d="M80 104 114 128 145 102 127 149 110 173 93 151Z" fill="#f4c7c6" stroke="#bd697f" stroke-width="1.4"/><path d="m80 104 48 45-18 24-17-22Z" fill="#edabb8"/><path d="M95 146q17 6 34-1m-17 4q-18-15-18-7t18 7q21-15 19-7t-19 7m0 0-8 12m8-12 11 10" fill="none" stroke="#a82f57" stroke-width="2.3" stroke-linecap="round"/>
+<use href="#flower" transform="translate(56 66) rotate(-15) scale(.92)" fill="#df7193"/><use href="#flower" transform="translate(90 65) scale(.72)" fill="#aa5d99"/><use href="#flower" transform="translate(114 39) rotate(12) scale(1.18)" fill="#cc426d"/><use href="#flower" transform="translate(143 57) scale(.83)" fill="#ed99a8"/><use href="#flower" transform="translate(168 67) rotate(16)" fill="#d95579"/>
+<path d="M39 29v10m-5-5h10m140-1v12m-6-6h12M65 14v8m-4-4h8" stroke="#b97644" stroke-width="1.4" stroke-linecap="round"/><circle cx="188" cy="83" r="2" fill="#e2a866"/><circle cx="31" cy="66" r="2" fill="#e2a866"/></svg>`;
+let phase='date';
+function celebrate(symbol){
+  petals.replaceChildren();
+  for(let i=0;i<22;i++){
+    const node=document.createElement('b');
+    node.textContent=i%3===0?'✿':symbol;
+    node.style.setProperty('--x',(5+(i*43)%91)+'%');
+    node.style.setProperty('--drift',((i*37)%130-65)+'px');
+    node.style.setProperty('--duration',(2.4+(i%5)*.43)+'s');
+    node.style.setProperty('--delay',i*.07+'s');
+    petals.append(node);
+  }
+}
+const action=(label,id)=>'<button type="button" data-go="'+id+'">'+label+'</button>';
+const badge=(emoji,angry=false)=>'<div class="badge'+(angry?' wiggle':'')+'" aria-hidden="true">'+emoji+'</div>';
+function render(next){
+  phase=next;
+  petals.replaceChildren();
+  const angry=next==='wrongDate'||next==='wrongLove';
+  document.body.dataset.scene=angry?'mad':next;
+  document.querySelector('meta[name="theme-color"]').content=angry?'#bb162c':'#fff2ee';
+  second.classList.toggle('on',['love','wrongLove','end'].includes(next));
+  let content;
+  switch(next){
+    case 'date':content=badge('💌')+'<h1 tabindex="-1">Donne-moi ma date de naissance</h1><p>On commence doucement… normalement 😏</p><form><label for="answer">Jour / mois</label><input id="answer" name="answer" type="text" placeholder="JJ / MM" maxlength="10" autocomplete="off" required><button type="submit">Valider</button></form>';break;
+    case 'wrongDate':content=badge('🤬',true)+'<h1 tabindex="-1">Grimace ! <span aria-hidden="true">🤬</span></h1><p>Hadi machi hiya ! Daba 3awdi 😤</p>'+action('Réessayer','date');break;
+    case 'flowers':content=bouquet+'<h1 class="surprise" tabindex="-1">kanbghik</h1><p>Des fleurs pour toi, juste parce que. 🌷</p>'+action('Suivant','love');break;
+    case 'love':content=badge('💗')+'<h1 tabindex="-1">katbghini <span aria-hidden="true">🫣</span></h1><p>Je t’écoute…</p><form><label for="answer">Ta réponse</label><input id="answer" name="answer" type="text" placeholder="Un seul mot…" maxlength="40" autocomplete="off" required><button type="submit">Valider</button></form>';break;
+    case 'wrongLove':content=badge('😡',true)+'<h1 tabindex="-1">La la la <span aria-hidden="true">🤬</span></h1><p>Ma 9ne3tinich ! Essaie encore 😤</p>'+action('Réessayer','love');break;
+    case 'end':content=bouquet+'<h1 class="surprise" tabindex="-1">Ana tani, bzaf ♡</h1><p>Kanbghik ntiya, bzaf bzaf. 🫶</p>'+action('Rejouer','date');break;
+  }
+  screen.innerHTML='<section>'+content+'</section>';
+  screen.querySelector('h1').focus();
+  if(next==='flowers'||next==='end')celebrate(next==='end'?'♥':'❀');
+}
+screen.addEventListener('submit',event=>{
+  event.preventDefault();
+  const value=new FormData(event.target).get('answer');
+  if(phase==='date')render(dateCorrect(value)?'flowers':'wrongDate');
+  else if(phase==='love')render(loveCorrect(value)?'end':'wrongLove');
+});
+screen.addEventListener('click',event=>{const target=event.target.closest('[data-go]');if(target)render(target.dataset.go)});
+</script>
+</body>
+</html>
